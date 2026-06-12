@@ -1,0 +1,20 @@
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+import os
+
+from app.memory import router as memory_router
+from app.agents import router as agents_router
+from app.chat import router as chat_router
+
+application = FastAPI(title="RA", version="0.1.0")
+application.include_router(memory_router, prefix="/memory", tags=["memory"])
+application.include_router(agents_router, prefix="/agents", tags=["agents"])
+application.include_router(chat_router, prefix="/chat", tags=["chat"])
+
+@application.get("/healthz")
+async def healthz():
+    return {"status": "ok", "version": "0.1.0"}
+
+frontend = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "dist")
+if os.path.isdir(frontend):
+    application.mount("/", StaticFiles(directory=frontend, html=True), name="static")
