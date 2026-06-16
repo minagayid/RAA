@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function App() {
   const [query, setQuery] = useState('');
   const [output, setOutput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [messages, setMessages] = useState<Array<{role: string, content: string}>>([]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -28,10 +31,10 @@ export default function App() {
     <div className="h-screen w-screen flex">
       <aside className="w-64 border-r border-white/10 bg-[#050505] flex flex-col">
         <div className="p-4 flex items-center gap-3">
-          <div className="h-10 w-10 rounded-2xl bg-yellow-400 flex items-center justify-center text-black font-bold text-lg">RA</div>
+          <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center text-black font-bold text-lg shadow-lg shadow-yellow-500/20">RAA</div>
           <div>
-            <div className="text-sm font-semibold leading-tight">RA Workspace</div>
-            <div className="text-xs text-white/60">local-first</div>
+            <div className="text-sm font-semibold leading-tight">RAA Workspace</div>
+            <div className="text-xs text-white/60">The Ascended AI</div>
           </div>
         </div>
         <nav className="px-3 text-sm text-white/80 space-y-1">
@@ -43,7 +46,7 @@ export default function App() {
       </aside>
       <main className="flex-1 flex flex-col">
         <header className="h-14 border-b border-white/10 flex items-center justify-between px-5">
-          <div className="text-sm font-medium">☀ RA</div>
+          <div className="text-sm font-medium flex items-center gap-2">☀ RAA Workspace</div>
           <div className="text-xs text-white/60">Press / to command</div>
         </header>
         <section className="flex-1 overflow-auto p-6 space-y-4">
@@ -59,7 +62,7 @@ export default function App() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Message RA..."
+              placeholder="Message RAA... (Press / to focus)"
               className="flex-1 rounded-2xl bg-[#111] border border-white/10 px-4 py-3 text-sm placeholder:text-white/40 focus:outline-none focus:border-yellow-400/50"
             />
             <button

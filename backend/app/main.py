@@ -6,7 +6,7 @@ from app.memory import router as memory_router
 from app.agents import router as agents_router
 from app.chat import router as chat_router
 
-application = FastAPI(title="RA", version="0.1.0")
+application = FastAPI(title="RAA", version="0.1.0", description="The Ascended AI Workspace")
 application.include_router(memory_router, prefix="/memory", tags=["memory"])
 application.include_router(agents_router, prefix="/agents", tags=["agents"])
 application.include_router(chat_router, prefix="/chat", tags=["chat"])
