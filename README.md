@@ -49,7 +49,7 @@ RAA is a **modern, local-first AI workspace** that unifies chat, autonomous agen
 
 ### Docker (Recommended)
 ```bash
-git clone https://github.com/your-org/raa.git
+git clone https://github.com/minagayid/RAA.git
 cd raa
 cp .env.example .env
 docker compose up -d --build
@@ -59,7 +59,7 @@ Open `http://localhost:8000`.
 
 ### Native
 ```bash
-git clone https://github.com/your-org/raa.git
+git clone https://github.com/minagayid/RAA.git
 cd raa
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
