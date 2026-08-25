@@ -1,132 +1,63 @@
-# RAA — The Self-Improving AI Workspace
+# RAA
 
-> *The agent that grows in light.*
+RAA is a **local-first workspace prototype** with a React interface and a FastAPI service. This release implements a deterministic chat demonstration, in-memory local notes, specialist metadata, and health checks. It does **not** yet implement the broader roadmap claims such as autonomous research, external account integrations, durable vector memory, skill marketplaces, or provider-backed model execution.
 
-![RAA Logo](frontend/public/assets/raa-logo.png)
+## Local quick start
 
-[![License](https://img.shields.io/badge/License-AGPL--3.0-or-later.svg)](LICENSE)
-[![Docker](https://img.shields.io/badge/docker-compose-blue)](docker-compose.yml)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-brightgreen)](https://www.python.org/)
+RAA requires **Python 3.11+**, **Node.js 22+**, and npm. The backend and frontend run independently in development. From a new clone, use two terminals.
 
-RAA is a **modern, local-first AI workspace** that unifies chat, autonomous agents, deep research, and persistent memory — wrapped in a sleek, solar-themed interface. It blends the workspace richness of Odysseus, the self-improving cognition of Hermes, and the multi-agent coordination of Wayland.
-
-## ✨ Features
-
-### Core Workspace (Odysseus-inspired)
-- **Chat** — multi-model conversations (OpenAI, Anthropic, Ollama, OpenRouter, vLLM, llama.cpp)
-- **Deep Research** — autonomous multi-step research with visual reports
-- **Documents** — multi-tab markdown/HTML/CSV editor with AI suggestions
-- **Email** — IMAP/SMTP with AI triage, auto-summary, and draft replies
-- **Calendar + Tasks** — local-first with CalDAV sync, reminders, and agent scheduling
-
-### Agent Engine (Hermes-inspired)
-- **Self-Improving Loop** — skills that evolve from usage, autonomous prompt refinement
-- **Persistent Memory** — vector + keyword retrieval across sessions, user modeling
-- **Skill Marketplace** — import/export community skills, auto-curated recommendations
-- **Model-Agnostic** — hot-swap providers with `raa model`; no lock-in
-
-### Multi-Agent Coordinator (Wayland-inspired)
-- **Cowork Mode** — set goals, let RAA assemble specialist agents autonomously
-- **MCP Native** — connect any Model Context Protocol server via stdio, SSE, or HTTP
-- **Constitution** — editable plain-English rulebook enforced on every turn
-- **Team Blackboards** — shared workspace state across collaborating agents
-
-### Developer & Power-User
-- **Built-in Terminal** — shell access, Git integration, Docker compose
-- **Workflow Library** — 100+ pre-built end-to-end workflows (reports, audits, pipelines)
-- **API + Webhooks** — programmatic access and integrations
-- **PWA** — install on mobile, laptop, or dashboard kiosk
-
-## 🎨 Design Principles
-
-1. **Solar Hierarchy** — gold accents against deep obsidian; light draws the eye
-2. **Minimal Cognitive Load** — single-pane layout, collapsible sidebars, command palette
-3. **Instant Onboarding** — first launch walks through provider setup in < 3 minutes
-4. **Local-First** — everything runs on your hardware; cloud is optional
-5. **Accessible** — keyboard-driven, ARIA-compliant, high-contrast mode
-
-## 🚀 Quick Start
-
-### Docker (Recommended)
 ```bash
-git clone https://github.com/minagayid/RAA.git
-cd raa
+# terminal 1: API
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+make backend-install
+make dev-backend
+```
+
+```bash
+# terminal 2: web interface
+make frontend-install
+make dev-frontend
+```
+
+Open <http://127.0.0.1:5173>. The Vite development server proxies `/api` requests to the API at <http://127.0.0.1:8000>; visit <http://127.0.0.1:8000/docs> for the API documentation.
+
+## Verification
+
+```bash
+make test
+make lint
+make build
+```
+
+The tests cover the health check, deterministic chat response, and the in-memory note round trip. They do not require external models, accounts, databases, or network access.
+
+## Containers
+
+Docker Compose builds a production-style local stack with the API on port 8000 and the frontend on port 7000.
+
+```bash
 cp .env.example .env
-docker compose up -d --build
+make docker
 ```
 
-Open `http://localhost:8000`.
+Open <http://127.0.0.1:7000>. The frontend forwards `/api` calls to the backend container, so browser requests remain same-origin.
 
-### Native
-```bash
-git clone https://github.com/minagayid/RAA.git
-cd raa
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-raa setup
-raa run
-```
+## Local interfaces
 
-## 📁 Project Structure
+| Endpoint | Purpose | Persistence |
+| --- | --- | --- |
+| `GET /healthz` | Service health and version | None |
+| `POST /chat/send` | Reverses a supplied message as a deterministic demo | None |
+| `POST /memory/remember` | Stores a note in the current process | Process-local only |
+| `GET /memory/recall/{key}` | Retrieves a stored note | Process-local only |
+| `GET /agents/specialists/{kind}` | Returns specialist metadata | None |
 
-```
-ra/
-├── README.md
-├── LICENSE
-├── pyproject.toml
-├── docker-compose.yml
-├── .env.example
-│
-├── backend/
-│   ├── app/
-│   │   ├── main.py              # FastAPI entrypoint
-│   │   ├── agents/              # Agent runtime, skill loader, MCP client
-│   │   ├── chat/                # Conversation engine
-│   │   ├── research/            # Deep research pipeline
-│   │   ├── email/               # IMAP/SMTP + AI triage
-│   │   ├── calendar/            # CalDAV sync, reminders
-│   │   ├── memory/              # Vector store, session search, constitution
-│   │   ├── workflows/           # Workflow engine + trigger system
-│   │   └── integrations/        # Web, Git, Notion, Slack, etc.
-│   ├── tests/
-│   └── alembic/                 # DB migrations (SQLAlchemy)
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Chat/
-│   │   │   ├── Sidebar/
-│   │   │   ├── CommandPalette/
-│   │   │   └── Settings/
-│   │   ├── hooks/               # React hooks, state management
-│   │   ├── styles/              # Solar theme tokens
-│   │   └── App.tsx
-│   ├── public/
-│   │   └── logo.svg              # Ankh + sun
-│   └── package.json
-│
-├── desktop/
-│   ├── src/
-│   │   ├── main/               # Electron main process
-│   │   ├── renderer/           # Frontend integration
-│   │   └── native/             # OS sandbox bridges
-│   └── build/
-│
-├── skills/
-│   ├── core/                   # System prompts, tool configs
-│   ├── community/              # User-contributed skills
-│   └── templates/              # Workflow templates
-│
-└── docs/
-    ├── setup/
-    ├── skills/
-    └── architecture.md
-```
+## Scope and safety
 
-## 🤝 Contributing
+The prototype intentionally contains no browser automation, background jobs, external connector credentials, or live model calls. Add any such capability behind explicit configuration, access control, audit logging, and user-consent boundaries.
 
-Contributions, issues, and feature requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+## License
 
-## 📄 License
-
-AGPL-3.0-or-later — free as the sun.
+See [LICENSE](LICENSE).

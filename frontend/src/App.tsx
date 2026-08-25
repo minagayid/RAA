@@ -1,19 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export default function App() {
   const [query, setQuery] = useState('');
   const [output, setOutput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [darkMode, setDarkMode] = useState(true);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [messages, setMessages] = useState<Array<{role: string, content: string}>>([]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     setOutput('');
     try {
-      const res = await fetch('http://localhost:8000/chat/send', {
+      const res = await fetch('/api/chat/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: query, model: 'local' }),

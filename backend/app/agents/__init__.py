@@ -1,5 +1,5 @@
-from typing import Dict
 from fastapi import APIRouter
+
 from app.agents.specialists import router as specialists_router
 
 router = APIRouter()

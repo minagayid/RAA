@@ -1,10 +1,9 @@
 import time
 import uuid
-from typing import Dict
 
-MEMORY: Dict[str, Dict] = {}
+MEMORY: dict[str, dict] = {}
 
-def store_memory(key: str, value: str, metadata: Dict | None = None) -> Dict:
+def store_memory(key: str, value: str, metadata: dict | None = None) -> dict:
     record = {
         "id": str(uuid.uuid4()),
         "key": key,
@@ -15,7 +14,7 @@ def store_memory(key: str, value: str, metadata: Dict | None = None) -> Dict:
     MEMORY[key] = record
     return record
 
-def get_memory(key: str) -> Dict | None:
+def get_memory(key: str) -> dict | None:
     record = MEMORY.get(key)
     if not record:
         return None
