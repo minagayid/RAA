@@ -1,5 +1,7 @@
 # RAA
 
+[Start the workspace](#local-quick-start) · [Explore local services](#local-interfaces) · [Verify the setup](#verification)
+
 RAA is a **local-first workspace prototype** with a React interface and a FastAPI service. This release implements a deterministic chat demonstration, in-memory local notes, specialist metadata, and health checks. It does **not** yet implement the broader roadmap claims such as autonomous research, external account integrations, durable vector memory, skill marketplaces, or provider-backed model execution.
 
 ## Local quick start
